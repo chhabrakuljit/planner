@@ -13,8 +13,8 @@
 <script>window.addEventListener('error',function(e){try{var r=document.getElementById('root');if(r&&!r.children.length&&!window.__ok){r.innerHTML='<div style="margin:16px 0;padding:14px 16px;border:1px solid #e0b4b4;background:#fff6f6;border-radius:10px;font:15px/1.5 -apple-system,system-ui,sans-serif"><b>The planner could not start in this browser.</b><br>'+String(e.message||'Unknown error').replace(/[<>&]/g,'')+'<br>Please update your phone or browser, or open the planner in Safari, Chrome or Edge.</div>'}}catch(_){}})</script>
 <style>
 :root{--bg:#fff;--fg:#1c1e21;--card:#f3f5f8;--bd:#d8dce3;--ac:#1f6feb;--mu:#667;--lg:#4caf50;--dg:#4caf50;--rd:#d62728;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--fg:#e8eaed;--card:#21242a;--bd:#363a42;--ac:#58a6ff;--mu:#9aa;--lg:#81c784;--dg:#81c784;--rd:#ff6b6b}}
-:root[data-theme="dark"]{--bg:#15171b;--fg:#e8eaed;--card:#21242a;--bd:#363a42;--ac:#58a6ff;--mu:#9aa;--lg:#81c784;--dg:#81c784;--rd:#ff6b6b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--fg:#e8eaed;--card:#21242a;--bd:#3a3f48;--ac:#2f74d8;--mu:#b3bcc6;--lg:#2e7d32;--dg:#81c995;--rd:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171b;--fg:#e8eaed;--card:#21242a;--bd:#3a3f48;--ac:#2f74d8;--mu:#b3bcc6;--lg:#2e7d32;--dg:#81c995;--rd:#ff8a80;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -284,6 +284,88 @@ details.hlpd>summary{color:#1f5fa8;cursor:pointer;font-weight:600}details.hlpd[o
  .gdrow{flex-wrap:wrap!important}.gdrow>.gdc{flex:1 1 100%!important}
  .slcols.two{grid-template-columns:1fr!important}
 }
+
+/* ---- dark mode: readable text everywhere ---- */
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .tbar{background:var(--card)!important;border-color:var(--bd)!important;border-left-color:#43a047!important}
+:root:not([data-theme="light"]) button.s{color:#8ab4f8!important;border-color:#5a8fd6!important}
+:root:not([data-theme="light"]) a{color:#8ab4f8}
+:root:not([data-theme="light"]) .gdjump a,:root:not([data-theme="light"]) .tl button{color:var(--fg)!important}
+:root:not([data-theme="light"]) .tmc,:root:not([data-theme="light"]) .scnban,:root:not([data-theme="light"]) .gdwarn{background:#3a2c14!important;border-color:#8a6420!important;color:var(--fg)!important}
+:root:not([data-theme="light"]) .yra label,:root:not([data-theme="light"]) .gdgq .gdh,:root:not([data-theme="light"]) small.gdh,:root:not([data-theme="light"]) .gdh{color:#b3bcc6!important}
+:root:not([data-theme="light"]) details.hlpd>summary,:root:not([data-theme="light"]) .wiopen{color:#8ab4f8!important}
+:root:not([data-theme="light"]) details.hlpd[open],:root:not([data-theme="light"]) .gdsubf,:root:not([data-theme="light"]) .gdnote{background:#1b2838!important;border-color:#33557f!important;color:var(--fg)!important}
+:root:not([data-theme="light"]) .gdit,:root:not([data-theme="light"]) .gdit.alt{background:var(--card)!important;border-color:#3d4a5c!important;box-shadow:none!important;color:var(--fg)}
+:root:not([data-theme="light"]) .gdit>h4{background:#1b2838!important;border-bottom-color:#3d4a5c!important;color:var(--fg)!important}
+:root:not([data-theme="light"]) .gdit.alt>h4{background:#33291a!important;border-bottom-color:#5c4a2a!important}
+:root:not([data-theme="light"]) .gdc.p0>small,:root:not([data-theme="light"]) .gdit.p0>h4,:root:not([data-theme="light"]) .gdc.p0 .gdwho,:root:not([data-theme="light"]) .slcol.p0 .slhd{color:#79b8ff!important}
+:root:not([data-theme="light"]) .gdc.p1>small,:root:not([data-theme="light"]) .gdit.p1>h4,:root:not([data-theme="light"]) .gdc.p1 .gdwho,:root:not([data-theme="light"]) .slcol.p1 .slhd{color:#ffb366!important}
+:root:not([data-theme="light"]) .rad button::before{background:transparent}
+:root:not([data-theme="light"]) .rad button.on::before{background:#0d2238}
+:root:not([data-theme="light"]) .gt.good strong,:root:not([data-theme="light"]) .gdm.ok span{color:#81c995!important}
+:root:not([data-theme="light"]) .scnt th,:root:not([data-theme="light"]) table th{background:#263038!important;color:var(--fg)!important}
+:root:not([data-theme="light"]) th.cpsel{background:#4a3a12!important}:root:not([data-theme="light"]) td.cpsel{background:#3a2f12!important}
+:root:not([data-theme="light"]) .cpcol:hover,:root:not([data-theme="light"]) .wirow:hover td{background:#262d38!important}
+:root:not([data-theme="light"]) .wirow.wion td{background:#3a3016!important}:root:not([data-theme="light"]) tr.wishort td{background:#3b1f1f!important}
+:root:not([data-theme="light"]) .wicats button{background:var(--card)!important;border-color:var(--bd)!important}
+:root:not([data-theme="light"]) .wicats button.on{background:#1f3324!important;border-color:#43a047!important}
+:root:not([data-theme="light"]) .wicats button b{color:var(--fg)!important}:root:not([data-theme="light"]) .wicats button small{color:#b3bcc6!important}
+:root:not([data-theme="light"]) .svbox,:root:not([data-theme="light"]) #hp{background:#262a31!important;color:var(--fg)!important;border-color:var(--bd)!important}
+:root:not([data-theme="light"]) #hp a{color:#8ab4f8!important}
+:root:not([data-theme="light"]) #tib .tbs,:root:not([data-theme="light"]) #tib th{color:#c8d0d8!important}
+:root:not([data-theme="light"]) [style*="background:#f"],:root:not([data-theme="light"]) [style*="background:#e"],:root:not([data-theme="light"]) [style*="background: #f"],:root:not([data-theme="light"]) [style*="background:#fff"],:root:not([data-theme="light"]) [style*="background:white"]{background:#262d36!important;color:var(--fg)!important}
+:root:not([data-theme="light"]) [style*="color:#c62828"],:root:not([data-theme="light"]) [style*="color:#b3261e"],:root:not([data-theme="light"]) [style*="color:#d62728"],:root:not([data-theme="light"]) [style*="color:#c00"],:root:not([data-theme="light"]) [style*="color:red"]{color:#ff8a80!important}
+:root:not([data-theme="light"]) [style*="color:#2e7d32"],:root:not([data-theme="light"]) [style*="color:#1b5e20"],:root:not([data-theme="light"]) [style*="color:#2e9e4f"],:root:not([data-theme="light"]) [style*="color:green"]{color:#81c995!important}
+:root:not([data-theme="light"]) [style*="color:#1f6feb"],:root:not([data-theme="light"]) [style*="color:#1f5fa8"],:root:not([data-theme="light"]) [style*="color:#1a56a0"],:root:not([data-theme="light"]) [style*="color:#00e"]{color:#79b8ff!important}
+:root:not([data-theme="light"]) [style*="color:#d9730d"]{color:#ffb366!important}
+:root:not([data-theme="light"]) [style*="color:#123"],:root:not([data-theme="light"]) [style*="color:#334"],:root:not([data-theme="light"]) [style*="color:#555"],:root:not([data-theme="light"]) [style*="color:#556"],:root:not([data-theme="light"]) [style*="color:#666"],:root:not([data-theme="light"]) [style*="color:#444"],:root:not([data-theme="light"]) [style*="color:#222"],:root:not([data-theme="light"]) [style*="color:#333"]{color:var(--fg)!important}
+:root:not([data-theme="light"]) [style*="color:var(--lg)"]{color:#81c995!important}
+:root:not([data-theme="light"]) svg text{fill:#c8d0d8}
+:root:not([data-theme="light"]) svg [stroke="#111"],:root:not([data-theme="light"]) svg [stroke="#000"]{stroke:#e8eaed}
+:root:not([data-theme="light"]) svg [stroke="#eee"],:root:not([data-theme="light"]) svg [stroke="#ddd"],:root:not([data-theme="light"]) svg [stroke="#e5e5e5"],:root:not([data-theme="light"]) svg [stroke="#ccc"]{stroke:#3a3f48}
+:root:not([data-theme="light"]) .hq{background:#33557f!important;color:#fff!important}
+:root:not([data-theme="light"]) .bad,:root:not([data-theme="light"]) .neg,:root:not([data-theme="light"]) .rd,:root:not([data-theme="light"]) td.neg{color:#ff8a80}
+}
+
+:root[data-theme="dark"] .tbar{background:var(--card)!important;border-color:var(--bd)!important;border-left-color:#43a047!important}
+:root[data-theme="dark"] button.s{color:#8ab4f8!important;border-color:#5a8fd6!important}
+:root[data-theme="dark"] a{color:#8ab4f8}
+:root[data-theme="dark"] .gdjump a,:root[data-theme="dark"] .tl button{color:var(--fg)!important}
+:root[data-theme="dark"] .tmc,:root[data-theme="dark"] .scnban,:root[data-theme="dark"] .gdwarn{background:#3a2c14!important;border-color:#8a6420!important;color:var(--fg)!important}
+:root[data-theme="dark"] .yra label,:root[data-theme="dark"] .gdgq .gdh,:root[data-theme="dark"] small.gdh,:root[data-theme="dark"] .gdh{color:#b3bcc6!important}
+:root[data-theme="dark"] details.hlpd>summary,:root[data-theme="dark"] .wiopen{color:#8ab4f8!important}
+:root[data-theme="dark"] details.hlpd[open],:root[data-theme="dark"] .gdsubf,:root[data-theme="dark"] .gdnote{background:#1b2838!important;border-color:#33557f!important;color:var(--fg)!important}
+:root[data-theme="dark"] .gdit,:root[data-theme="dark"] .gdit.alt{background:var(--card)!important;border-color:#3d4a5c!important;box-shadow:none!important;color:var(--fg)}
+:root[data-theme="dark"] .gdit>h4{background:#1b2838!important;border-bottom-color:#3d4a5c!important;color:var(--fg)!important}
+:root[data-theme="dark"] .gdit.alt>h4{background:#33291a!important;border-bottom-color:#5c4a2a!important}
+:root[data-theme="dark"] .gdc.p0>small,:root[data-theme="dark"] .gdit.p0>h4,:root[data-theme="dark"] .gdc.p0 .gdwho,:root[data-theme="dark"] .slcol.p0 .slhd{color:#79b8ff!important}
+:root[data-theme="dark"] .gdc.p1>small,:root[data-theme="dark"] .gdit.p1>h4,:root[data-theme="dark"] .gdc.p1 .gdwho,:root[data-theme="dark"] .slcol.p1 .slhd{color:#ffb366!important}
+:root[data-theme="dark"] .rad button::before{background:transparent}
+:root[data-theme="dark"] .rad button.on::before{background:#0d2238}
+:root[data-theme="dark"] .gt.good strong,:root[data-theme="dark"] .gdm.ok span{color:#81c995!important}
+:root[data-theme="dark"] .scnt th,:root[data-theme="dark"] table th{background:#263038!important;color:var(--fg)!important}
+:root[data-theme="dark"] th.cpsel{background:#4a3a12!important}:root[data-theme="dark"] td.cpsel{background:#3a2f12!important}
+:root[data-theme="dark"] .cpcol:hover,:root[data-theme="dark"] .wirow:hover td{background:#262d38!important}
+:root[data-theme="dark"] .wirow.wion td{background:#3a3016!important}:root[data-theme="dark"] tr.wishort td{background:#3b1f1f!important}
+:root[data-theme="dark"] .wicats button{background:var(--card)!important;border-color:var(--bd)!important}
+:root[data-theme="dark"] .wicats button.on{background:#1f3324!important;border-color:#43a047!important}
+:root[data-theme="dark"] .wicats button b{color:var(--fg)!important}:root[data-theme="dark"] .wicats button small{color:#b3bcc6!important}
+:root[data-theme="dark"] .svbox,:root[data-theme="dark"] #hp{background:#262a31!important;color:var(--fg)!important;border-color:var(--bd)!important}
+:root[data-theme="dark"] #hp a{color:#8ab4f8!important}
+:root[data-theme="dark"] #tib .tbs,:root[data-theme="dark"] #tib th{color:#c8d0d8!important}
+:root[data-theme="dark"] [style*="background:#f"],:root[data-theme="dark"] [style*="background:#e"],:root[data-theme="dark"] [style*="background: #f"],:root[data-theme="dark"] [style*="background:#fff"],:root[data-theme="dark"] [style*="background:white"]{background:#262d36!important;color:var(--fg)!important}
+:root[data-theme="dark"] [style*="color:#c62828"],:root[data-theme="dark"] [style*="color:#b3261e"],:root[data-theme="dark"] [style*="color:#d62728"],:root[data-theme="dark"] [style*="color:#c00"],:root[data-theme="dark"] [style*="color:red"]{color:#ff8a80!important}
+:root[data-theme="dark"] [style*="color:#2e7d32"],:root[data-theme="dark"] [style*="color:#1b5e20"],:root[data-theme="dark"] [style*="color:#2e9e4f"],:root[data-theme="dark"] [style*="color:green"]{color:#81c995!important}
+:root[data-theme="dark"] [style*="color:#1f6feb"],:root[data-theme="dark"] [style*="color:#1f5fa8"],:root[data-theme="dark"] [style*="color:#1a56a0"],:root[data-theme="dark"] [style*="color:#00e"]{color:#79b8ff!important}
+:root[data-theme="dark"] [style*="color:#d9730d"]{color:#ffb366!important}
+:root[data-theme="dark"] [style*="color:#123"],:root[data-theme="dark"] [style*="color:#334"],:root[data-theme="dark"] [style*="color:#555"],:root[data-theme="dark"] [style*="color:#556"],:root[data-theme="dark"] [style*="color:#666"],:root[data-theme="dark"] [style*="color:#444"],:root[data-theme="dark"] [style*="color:#222"],:root[data-theme="dark"] [style*="color:#333"]{color:var(--fg)!important}
+:root[data-theme="dark"] [style*="color:var(--lg)"]{color:#81c995!important}
+:root[data-theme="dark"] svg text{fill:#c8d0d8}
+:root[data-theme="dark"] svg [stroke="#111"],:root[data-theme="dark"] svg [stroke="#000"]{stroke:#e8eaed}
+:root[data-theme="dark"] svg [stroke="#eee"],:root[data-theme="dark"] svg [stroke="#ddd"],:root[data-theme="dark"] svg [stroke="#e5e5e5"],:root[data-theme="dark"] svg [stroke="#ccc"]{stroke:#3a3f48}
+:root[data-theme="dark"] .hq{background:#33557f!important;color:#fff!important}
+:root[data-theme="dark"] .bad,:root[data-theme="dark"] .neg,:root[data-theme="dark"] .rd,:root[data-theme="dark"] td.neg{color:#ff8a80}
+
 </style></head><body><main>
 <div class=topbar><h1>Retirement Income &amp; Tax Planner <small id=ttl style="font-weight:400;color:var(--mu)">· Canada by Ontario</small></h1>
 </div>
